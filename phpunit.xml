@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         stopOnFailure="false"
+         stopOnError="false"
+         processIsolation="false">
+
+    <!-- SUITES DE TESTS -->
+    <testsuites>
+        <testsuite name="Smart Tounsi — Tests PFE">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+
+    <!-- SOURCES POUR LE COVERAGE -->
+    <source>
+        <include>
+            <directory suffix=".php">config</directory>
+            <directory suffix=".php">controller</directory>
+            <directory suffix=".php">model</directory>
+        </include>
+        <exclude>
+            <file>controller/mark_notifs.php</file>
+            <file>controller/delete.php</file>
+            <file>controller/delete_cours.php</file>
+            <file>controller/delete_exercice.php</file>
+            <file>controller/update.php</file>
+            <file>controller/update_cours.php</file>
+            <file>controller/update_exercice.php</file>
+        </exclude>
+    </source>
+
+    <!-- RAPPORT COVERAGE -->
+    <coverage>
+        <report>
+            <html outputDirectory="coverage-report"
+                  lowUpperBound="40"
+                  highLowerBound="70"/>
+            <text outputFile="coverage-report/coverage.txt"
+                  showOnlySummary="true"/>
+        </report>
+    </coverage>
+
+    <!-- CONFIG PHP -->
+    <php>
+        <ini name="display_errors" value="1"/>
+        <ini name="error_reporting" value="E_ALL"/>
+    </php>
+</phpunit>

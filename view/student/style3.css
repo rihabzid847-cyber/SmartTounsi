@@ -1,0 +1,272 @@
+:root {
+  --c-primary: #ff8f5e;
+  --c-sidebar: #f7fff7;
+  --c-bg: #f0f3f8;
+  --c-text: #0f141a;
+  --c-hover: rgba(255, 143, 94, 0.1);
+  --c-card: rgba(255, 255, 255, 0.95);
+  --c-shadow: rgba(0, 0, 0, 0.08);
+  --c-shadow-hover: rgba(0, 0, 0, 0.2);
+  --color-math: #fce4ec;
+  --color-physics: #e8f5e9;
+  --color-info: #e3f2fd;
+  --color-algo: #fff3e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
+    url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?q=80&w=1170&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.7);
+  z-index: -1;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== DASHBOARD / DASHPROF ===== */
+.dashboard,
+.dashprof {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 30px;
+  align-items: flex-start;
+  padding: 30px;
+}
+
+/* ===== ASIDE / SIDEBAR ===== */
+aside {
+  flex: 0 0 280px;
+  width: 280px;
+  background: var(--c-sidebar);
+  border-radius: 24px;
+  padding: 32px 24px;
+  box-shadow: 0 15px 40px var(--c-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: sticky;
+  top: 30px;
+  animation: sidebarEnter 0.6s ease forwards;
+}
+
+@keyframes sidebarEnter {
+  from { transform: translateX(-30px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+aside h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--c-primary);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+aside h2 {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+aside h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+aside hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #e8e8e8;
+  margin: 12px 0;
+}
+
+/* ===== SIDEBAR MENU ===== */
+.sidebar-menu { width: 100%; }
+
+.sidebar-menu ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-menu ul li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--c-text);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.sidebar-menu ul li a:hover {
+  background: var(--c-hover);
+  color: var(--c-primary);
+  transform: translateX(6px);
+}
+
+.sidebar-menu ul li a.active {
+  background: var(--c-hover);
+  color: var(--c-primary);
+}
+
+/* ===== MAIN ===== */
+main {
+  flex: 1;
+  min-width: 0;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+main h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--c-primary);
+  margin-bottom: 20px;
+}
+
+/* ===== TITLE SECTION ===== */
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 24px 0 14px;
+  background: linear-gradient(90deg, #ff8f5e, #ffb380);
+  
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  position: relative;
+  animation: fadeSlide 0.8s ease;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  margin: 8px 0 0;
+  border-radius: 10px;
+  background: #ff8f5e;
+  transition: width 0.3s ease;
+}
+
+.title:hover::after { width: 100px; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== UPLOAD ZONE ===== */
+.upload-zone {
+  border: 2px dashed #ffb380;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff8f5;
+  transition: all 0.3s;
+}
+
+.upload-zone:hover {
+  border-color: var(--c-primary);
+  background: #fff3e0;
+}
+
+.upload-zone input[type="file"] { display: none; }
+
+.file-name {
+  font-size: 13px;
+  color: var(--c-primary);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar-item {
+  width: 100%;
+  height: 8px;
+  background: #e8e8e8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill-item {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-primary), #ffb380);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ffd96666; border-radius: 10px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .dashboard,
+  .dashprof { flex-direction: column; padding: 16px; }
+  aside { width: 100%; position: relative; top: 0; }
+}
+
+        /* CSS الخاص بـ Bouton Retour */
+        .btn-return {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            color: #ff8f5e;
+            border: 2px solid #ff8f5e;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-return:hover {
+            background-color: #ff8f5e;
+            color: #ffffff;
+            transform: translateX(-5px);
+            box-shadow: 0 4px 15px rgba(255, 143, 94, 0.3);
+        }
+
+        .btn-return i {
+            margin-right: 10px;
+        }
+
+        /* تنسيقات الصفحة الأخرى */
+        .card { border-radius: 15px; border: none; }
+        .badge-xp { font-size: 0.85rem; padding: 6px 12px; border-radius: 20px; text-transform: capitalize; }
+        .rank-number { width: 40px; height: 40px; line-height: 40px; background: #f8f9fa; border-radius: 50%; display: inline-block; font-weight: bold; }
+        .title-section { color: #ff8f5e; border-left: 5px solid #ff8f5e; padding-left: 15px; margin: 30px 0 20px 0; }
+   

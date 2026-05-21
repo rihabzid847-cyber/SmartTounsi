@@ -1,0 +1,7 @@
+
+
+[1;37;40mCode Coverage Report Summary:[0m
+[30;43m  Classes: 62.50% (5/8)      [0m
+[37;41m  Methods: 20.83% (5/24)     [0m
+[37;41m  Lines:   14.91% (105/704)  [0m
+

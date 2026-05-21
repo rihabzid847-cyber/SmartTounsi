@@ -1,0 +1,110 @@
+/* ===== GLOBAL (نفس البروفايل) ===== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(255,248,220,0.9), rgba(255,248,220,0.9)),
+                url('https://images.unsplash.com/photo-1579546929662-711aa81148cf?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0');
+    background-size: cover;
+    background-attachment: fixed;
+    color: #20247b;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 40px;
+    padding: 10px 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 20px; font-weight: 700; color: #ff8c42; text-decoration: none; }
+.logo span { color: #20247b; }
+.nav-links a { text-decoration: none; font-size: 16px; color: #ff8c42; transition: 0.3s; }
+
+/* ===== HERO ===== */
+.hero { text-align: center; margin-bottom: 30px; animation: fadeUp 1s ease; padding-top: 100px; }
+.hero h1 { font-size: 32px; color: #ff8c42; font-weight: 800; margin: 0; }
+.hero p { color: #666; font-size: 14px; }
+
+/* ===== SECTION & CARD (Glassmorphism) ===== */
+.profile-section { max-width: 950px; margin: 30px auto; padding: 20px; }
+.profile-card {
+    display: flex;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    padding: 30px;
+    animation: fadeUp 1s ease;
+}
+
+.avatar-circle {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, #ff8c42, #ff6f1a);
+    color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800;
+    border: 5px solid #fff; box-shadow: 0 5px 15px rgba(255,140,66,0.3);
+}
+
+.profile-info h2 { color: #ff8c42; font-size: 22px; margin-bottom: 10px; }
+.label { font-weight: 600; color: #20247b; font-size: 14px; }
+.value { font-weight: 700; color: #ff8c42; font-size: 16px; margin-left: 5px; }
+
+/* ===== TABLE STYLE ===== */
+.progression-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.progression-table th {
+    text-align: left;
+    padding: 15px;
+    color: #ff8c42;
+    font-size: 13px;
+    text-transform: uppercase;
+    border-bottom: 2px solid rgba(255,140,66,0.1);
+}
+
+.progression-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.matiere-name { font-weight: 700; color: #20247b; }
+.chapitre-title { color: #666; font-size: 14px; }
+
+/* ===== BADGES ===== */
+.badge {
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.badge-done { background: #e6ffed; color: #27ae60; }
+.badge-pending { background: #fff5f5; color: #ff8c42; }
+
+/* ===== FOOTER & ANIMATIONS ===== */
+footer { text-align: center; padding: 30px; color: #20247b; font-size: 13px; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@media (max-width: 768px) {
+    .profile-card { flex-direction: column; text-align: center; gap: 20px; }
+}

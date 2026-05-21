@@ -1,0 +1,136 @@
+/* SIDEBAR FLOATING */
+.sidebar {
+    width: 240px;
+    height: fit-content;
+    background: rgba(255,255,255,0.9);
+    border-radius: 25px;
+    padding: 25px 15px;
+    
+    /* ❗ موش لازق */
+    position: sticky;
+    top: 30px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* LOGO */
+.logo-container h1 {
+    color: #ff6b6b;
+    font-weight: 900;
+}
+
+/* NAV BUTTON */
+.sidebar button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    background: transparent;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* HOVER */
+.sidebar button:hover {
+    background: linear-gradient(135deg,#ff8a65,#7b61ff);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* ACTIVE */
+.sidebar button.active {
+    background: linear-gradient(135deg,#ff8a65,#7b61ff);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* WELCOME */
+.welcome-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+/* BADGES */
+.badge {
+    border-radius: 20px;
+}
+
+/* MATIERE CARD */
+.matiere-item .card {
+    border-radius: 20px;
+}
+
+/* ICON HOVER */
+a:hover {
+    transform: scale(1.2);
+}
+
+/* RESPONSIVE */
+@media(max-width: 992px){
+    .dashboard {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
+/* STATS CARDS */
+.stats-card {
+    width: 100%;
+    text-align: center;
+    padding: 30px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* FORCER ALIGNEMENT VERTICAL */
+#stats .row {
+    flex-direction: column;
+}
+
+/* USERS TABLE */
+#userTable tbody tr {
+    transition: 0.2s;
+}
+
+#userTable tbody tr:hover {
+    background: #fff3ee;
+}
+
+/* BADGES */
+.badge {
+    border-radius: 20px;
+    padding: 6px 12px;
+}
+
+/* SEARCH BAR */
+#searchUser {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+/* MATIERE CARDS */
+.matiere-item .card {
+    border-left: 5px solid #FF8A65;
+}
+
+/* MODAL INPUT */
+.modal input,
+.modal select {
+    border: 1px solid #eee;
+}
+
+/* ACTION ICONS */
+a.text-danger:hover {
+    color: red !important;
+}
+
+a.text-primary:hover {
+    color: #0d6efd !important;
+}

@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #FF8A65;
+    --secondary: #ff6b6b;
+    --purple: #7b61ff;
+    --blue: #5ecbff;
+    --bg1: #fdfbfb;
+    --bg2: #ebedee;
+    --text: #2d2d2d;
+    --white: #ffffff;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    
+    /* 🌈 BACKGROUND NEW */
+    background: linear-gradient(135deg, #ffecd2, #fcb69f, #a1c4fd, #c2e9fb);
+    background-size: 300% 300%;
+    animation: gradientMove 12s ease infinite;
+    
+    min-height: 100vh;
+}
+
+/* ANIMATION BACKGROUND */
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* LAYOUT */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+/* CONTENT CENTERED */
+.content {
+    width: 100%;
+    max-width: 1100px;
+    padding: 30px;
+}
+
+/* TITLES */
+.title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #ff6b6b;
+    margin-bottom: 25px;
+}
+
+/* CARDS */
+.glass-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+}
+
+/* TABLE */
+.table-container {
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.table thead {
+    background: linear-gradient(135deg, #ff8a65, #7b61ff);
+    color: white;
+}
+
+/* INPUT */
+input, select {
+    border-radius: 25px !important;
+    padding: 10px 15px !important;
+    border: 1px solid #eee !important;
+}
+
+input:focus {
+    border-color: #ff8a65 !important;
+    box-shadow: 0 0 10px rgba(255,138,101,0.2);
+}
+
+/* BUTTON */
+.btn-main-action {
+    background: linear-gradient(135deg,#ff8a65,#7b61ff);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-main-action:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* MODAL */
+.modal-content {
+    border-radius: 20px;
+}
+
+/* SECTION ANIMATION */
+.section {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
