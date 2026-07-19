@@ -184,22 +184,116 @@ try {
 
         <!-- Stats Section -->
         <section id="stats" class="section" style="display:none;">
-            <h1 class="title mb-4">Analyses Avancées</h1>
-            <div class="row g-4">
-                <div class="col-12">
-                    <div class="card glass-card p-5 text-center shadow-sm">
-                        <h6 class="text-muted">TAUX DE RÉUSSITE GLOBAL</h6>
-                        <p class="display-3 fw-bold" style="color: #FF8A65;"><?= $tauxGlobal ?>%</p>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="title">📊 Analyses Avancées</h1>
+            <p class="text-muted mb-0">
+                Consultez vos performances générales.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Taux global -->
+        <div class="col-lg-6">
+            <div class="card stats-card h-100">
+                <div class="card-body text-center">
+
+                    <div class="stats-icon mb-3">
+                        🎯
                     </div>
-                </div>
-                <div class="col-12">
-                    <div class="card glass-card p-5 text-center shadow-sm">
-                        <h6 class="text-muted">MATIÈRE LA PLUS COMPLÈTE</h6>
-                        <p class="h2 fw-bold" style="color: #FF8A65;"><?= htmlspecialchars($matiereTop) ?></p>
+
+                    <h6 class="text-uppercase text-muted">
+                        Taux de réussite global
+                    </h6>
+
+                    <h1 class="display-3 fw-bold text-success">
+                        <?= $tauxGlobal ?>%
+                    </h1>
+
+                    <div class="progress mt-4" style="height:12px;">
+                        <div class="progress-bar bg-success"
+                             style="width:<?= $tauxGlobal ?>%">
+                        </div>
                     </div>
+
+                    <small class="text-muted">
+                        Progression générale de tous les quiz.
+                    </small>
+
                 </div>
             </div>
-        </section>
+        </div>
+
+        <!-- Matière Top -->
+        <div class="col-lg-6">
+            <div class="card stats-card h-100">
+                <div class="card-body text-center">
+
+                    <div class="stats-icon mb-3">
+                        🏆
+                    </div>
+
+                    <h6 class="text-uppercase text-muted">
+                        Matière la plus performante
+                    </h6>
+
+                    <h3 class="fw-bold text-warning mt-3">
+                        <?= htmlspecialchars($matiereTop) ?>
+                    </h3>
+
+                    <div class="mt-4">
+                        <span class="badge bg-warning text-dark fs-6 px-4 py-2">
+                            ⭐ Meilleure matière
+                        </span>
+                    </div>
+
+                    <p class="text-muted mt-3">
+                        Continuez vos efforts pour maintenir ce niveau.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Cartes supplémentaires -->
+    <div class="row g-4 mt-2">
+
+        <div class="col-md-4">
+            <div class="card mini-stat text-center">
+                <div class="card-body">
+                    <h2>📚</h2>
+                    <h5><?= $nbCours ?? 0 ?></h5>
+                    <p class="text-muted mb-0">Cours suivis</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mini-stat text-center">
+                <div class="card-body">
+                    <h2>📝</h2>
+                    <h5><?= $nbQuiz ?? 0 ?></h5>
+                    <p class="text-muted mb-0">Quiz réalisés</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mini-stat text-center">
+                <div class="card-body">
+                    <h2>🔥</h2>
+                    <h5><?= $xp ?? 0 ?></h5>
+                    <p class="text-muted mb-0">XP gagnés</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
 
     </main>
 </div>
