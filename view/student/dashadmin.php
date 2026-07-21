@@ -447,3 +447,4 @@ document.getElementById('niveauFilter').addEventListener('change', filterMatiere
 </body>
 </html>
 <!-- nouvelle section notification -->
+ <!-- Dashboard enseignant - Issue #2 -->
